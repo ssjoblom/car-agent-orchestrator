@@ -4,7 +4,7 @@ A lightweight, contract-driven **3-agent workflow** built with **Azure AI Foundr
 
 ## Architecture
 
-\\\mermaid
+```mermaid
 flowchart LR
     U[User Preferences] --> A1[Agent 1: Shortlist<br/>Web Search]
     A1 -->|Pydantic + Retry| H{Human-in-the-Loop<br/>Pick Car ID}
@@ -13,13 +13,14 @@ flowchart LR
     H --> A3
     A3 --> R[Final Recommendation<br/>+ Verification Checklist]
     A3 -.-> L[(runs/*.json Audit Log)]
-\\\
-
+```
+    
 ## Key Engineering Patterns
 - **Sequential Orchestration + HITL Gate:** Prevents unnecessary dealer searches until the user explicitly selects a candidate.
 - **Strict Boundary Contracts:** Validates agent JSON outputs with **Pydantic** (ShortlistResponse, DealerOffersResponse), sanitizes common LLM quirks (e.g., numeric underscores), and retries once on failure.
 - **Tool/Schema Separation:** Works around Azure AI Foundry's Web Search + strict JSON Schema limitation by parsing/validating at the orchestrator boundary.
-- **Local Observability:** Writes structured run transcripts to uns/ (gitignored).
+- **Local Observability:** Writes structured run transcripts to 
+uns/ (gitignored).
 
 ## Quickstart
 
