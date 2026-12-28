@@ -13,5 +13,6 @@ The car-buying workflow spans three distinct tasks: shortlisting candidates, sea
 4. Keep Agent 3 **tool-free** (pure synthesis) to reduce hallucination risk and force reconciliation strictly over the two validated JSON inputs.
 
 ## Consequences
-- **Pros:** Predictable cost and latency (Agent 2 only searches one chosen car), auditable run logs (uns/), and clean failure boundaries when an LLM emits malformed JSON.
+- **Pros:** Predictable cost and latency (Agent 2 only searches one chosen car), auditable run logs (
+uns/), and clean failure boundaries when an LLM emits malformed JSON.
 - **Cons:** Less flexible for exploratory back-and-forth compared to open-ended chat; requires a thin Python wrapper outside Foundry.
