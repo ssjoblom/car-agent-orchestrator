@@ -1,4 +1,41 @@
-﻿import json
+﻿# Creator/Developer: Sami Sjöblom
+# Date: 2026-12-28
+# Version: 1.1
+#
+# What it does:
+# Orchestrates a sequential, contract-driven 3-agent car-buying research
+# workflow for the Swiss market (Canton Zurich) using Azure AI Foundry
+# and the `azure-ai-projects` Python SDK.
+#
+# - Agent 1 (Discovery & Shortlist): Searches Swiss marketplaces via web
+#   search and returns structured vehicle candidates validated against
+#   the `ShortlistResponse` Pydantic schema.
+#
+# - Human-in-the-Loop (HITL) Gate: Pauses execution in the terminal so the
+#   user explicitly selects one candidate ID before triggering live dealer
+#   lookups.
+#
+# - Agent 2 (Dealer & Offer Lookup): Searches current listings for the
+#   selected vehicle and returns offers validated against the
+#   `DealerOffersResponse` Pydantic schema.
+#
+# - Agent 3 (Reconciliation & Recommendation): Tool-free pure synthesis
+#   step that reconciles Agent 1 estimates against Agent 2 offers, flags
+#   missing data or budget gaps, and outputs a final recommendation plus
+#   a pre-visit verification checklist.
+#
+# Reliability & Guardrails:
+# - Defensive JSON extraction (handles prose wrappers and Python-style
+#   numeric underscores such as 35_500).
+# - Strict Pydantic boundary validation with an automatic 1-retry loop
+#   on malformed JSON or schema mismatches.
+#
+# Observability:
+# - Saves the full structured transcript of each run to:
+#   runs/run_<YYYYMMDD_HHMMSS>.json (gitignored)
+
+
+import json
 import os
 import re
 from datetime import datetime
